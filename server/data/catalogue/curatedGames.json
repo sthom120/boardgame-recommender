@@ -3,7 +3,9 @@
     "bggId": "178900",
     "name": "Codenames",
     "metadata": {
-      "contentClassification": "family-friendly"
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
     }
   },
   {
@@ -28,12 +30,149 @@
     "bggId": "163412",
     "name": "Patchwork",
     "metadata": {
-      "contentClassification": "family-friendly"
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
     }
   },
   {
     "bggId": "306735",
     "name": "Under Falling Skies",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "230802",
+    "name": "Azul",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "295947",
+    "name": "Cascadia",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "266192",
+    "name": "Wingspan",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "822",
+    "name": "Carcassonne",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "148228",
+    "name": "Splendor",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "173346",
+    "name": "7 Wonders Duel",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "254640",
+    "name": "Just One",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "192291",
+    "name": "Sushi Go Party!",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "204583",
+    "name": "Kingdomino",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "13",
+    "name": "Catan",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "324856",
+    "name": "The Crew: Mission Deep Sea",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "199792",
+    "name": "Everdell",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "262543",
+    "name": "Wavelength",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "172931",
+    "name": "Outfoxed!",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "46213",
+    "name": "Telestrations",
     "metadata": {
       "contentClassification": "family-friendly",
       "availabilityStatus": "available",
