@@ -336,9 +336,15 @@ function createCatalogueRepository({
   }
 
   
+  
   function updateCatalogueEntry(
     gameId,
-    { isIncluded, contentClassification },
+    {
+      isIncluded,
+      contentClassification,
+      availabilityStatus,
+      availabilityCheckedAt,
+    },
   ) {
     // Validate inclusion if provided
     if (
@@ -366,6 +372,52 @@ function createCatalogueRepository({
       )
     }
 
+    // Validate availability status if provided
+    const validAvailabilityStatuses = [
+      'unknown',
+      'widely-available',
+      'available',
+      'limited',
+      'preorder',
+      'out-of-print',
+    ]
+
+    if (
+      availabilityStatus !== undefined &&
+      !validAvailabilityStatuses.includes(availabilityStatus)
+    ) {
+      throw new TypeError(
+        'Invalid availability status',
+      )
+    }
+
+    // Validate verification date if provided
+    if (
+      availabilityCheckedAt !== undefined &&
+      availabilityCheckedAt !== null &&
+      (
+        typeof availabilityCheckedAt !== 'string' ||
+        !Number.isFinite(Date.parse(availabilityCheckedAt))
+      )
+    ) {
+      throw new TypeError(
+        'Invalid availability verification date',
+      )
+    }
+
+    // Confirm the catalogue entry exists before updating
+    const existingEntry = db.prepare(`
+      SELECT game_id
+      FROM catalogue_entries
+      WHERE game_id = ?
+    `).get(gameId)
+
+    if (!existingEntry) {
+      throw new Error(
+        `Catalogue entry not found: ${gameId}`,
+      )
+    }
+
     // Update inclusion only when provided
     if (isIncluded !== undefined) {
       db.prepare(`
@@ -378,7 +430,7 @@ function createCatalogueRepository({
       )
     }
 
-    // Update content classification only when provided
+    // Update classification only when provided
     if (contentClassification !== undefined) {
       db.prepare(`
         UPDATE catalogue_entries
@@ -386,6 +438,30 @@ function createCatalogueRepository({
         WHERE game_id = ?
       `).run(
         contentClassification,
+        gameId,
+      )
+    }
+
+    // Update availability status only when provided
+    if (availabilityStatus !== undefined) {
+      db.prepare(`
+        UPDATE catalogue_entries
+        SET availability_status = ?
+        WHERE game_id = ?
+      `).run(
+        availabilityStatus,
+        gameId,
+      )
+    }
+
+    // Update verification date only when provided
+    if (availabilityCheckedAt !== undefined) {
+      db.prepare(`
+        UPDATE catalogue_entries
+        SET availability_checked_at = ?
+        WHERE game_id = ?
+      `).run(
+        availabilityCheckedAt,
         gameId,
       )
     }

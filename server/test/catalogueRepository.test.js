@@ -359,3 +359,214 @@ test(
     }
   },
 )
+
+
+test(
+  'allows Australian availability metadata to be updated',
+  () => {
+    const db = createDatabase()
+
+    try {
+      const repository =
+        createCatalogueRepository({ db })
+
+      const game = createGame()
+
+      repository.upsertGame(game, {
+        importedAt: '2026-11-02T00:00:00Z',
+      })
+
+      // Availability begins as unknown
+      assert.deepEqual(
+        repository.getIncludedGames()[0].availability,
+        {
+          region: 'AU',
+          status: 'unknown',
+          checkedAt: null,
+        },
+      )
+
+      // Record verified Australian availability
+      repository.updateCatalogueEntry(
+        game.id,
+        {
+          availabilityStatus: 'available',
+          availabilityCheckedAt:
+            '2026-11-02T10:00:00Z',
+        },
+      )
+
+      const updatedGame =
+        repository.getIncludedGames()[0]
+
+      assert.deepEqual(
+        updatedGame.availability,
+        {
+          region: 'AU',
+          status: 'available',
+          checkedAt: '2026-11-02T10:00:00Z',
+        },
+      )
+
+      // Content classification remains unchanged
+      assert.equal(
+        updatedGame.content.classification,
+        'family-friendly',
+      )
+    } finally {
+      db.close()
+    }
+  },
+)
+
+
+
+test(
+  'updates multiple catalogue metadata fields together',
+  () => {
+    const db = createDatabase()
+
+    try {
+      const repository = createCatalogueRepository({ db })
+      const game = createGame()
+
+      repository.upsertGame(game, {
+        importedAt: '2026-11-02T00:00:00Z',
+      })
+
+      repository.updateCatalogueEntry(game.id, {
+        isIncluded: false,
+        contentClassification: 'mature',
+        availabilityStatus: 'limited',
+        availabilityCheckedAt: '2026-11-02T10:00:00Z',
+      })
+
+      const entry = db.prepare(`
+        SELECT * FROM catalogue_entries
+        WHERE game_id = ?
+      `).get(game.id)
+
+      assert.equal(entry.is_included, 0)
+      assert.equal(entry.content_classification, 'mature')
+      assert.equal(entry.availability_status, 'limited')
+      assert.equal(
+        entry.availability_checked_at,
+        '2026-11-02T10:00:00Z',
+      )
+    } finally {
+      db.close()
+    }
+  },
+)
+
+test(
+  'rejects invalid availability metadata without changing the game',
+  () => {
+    const db = createDatabase()
+
+    try {
+      const repository = createCatalogueRepository({ db })
+      const game = createGame()
+
+      repository.upsertGame(game, {
+        importedAt: '2026-11-02T00:00:00Z',
+      })
+
+      assert.throws(() => {
+        repository.updateCatalogueEntry(game.id, {
+          isIncluded: false,
+          availabilityStatus: 'in-stock-somewhere',
+        })
+      }, TypeError)
+
+      assert.throws(() => {
+        repository.updateCatalogueEntry(game.id, {
+          availabilityCheckedAt: 'not-a-date',
+        })
+      }, TypeError)
+
+      const savedGame = repository.getIncludedGames()[0]
+
+      assert.equal(savedGame.availability.status, 'unknown')
+      assert.equal(savedGame.availability.checkedAt, null)
+      assert.equal(repository.getIncludedGames().length, 1)
+    } finally {
+      db.close()
+    }
+  },
+)
+
+test(
+  'preserves curated metadata when BGG data is reimported',
+  () => {
+    const db = createDatabase()
+
+    try {
+      const repository = createCatalogueRepository({ db })
+      const game = createGame()
+
+      repository.upsertGame(game, {
+        importedAt: '2026-11-02T00:00:00Z',
+      })
+
+      repository.updateCatalogueEntry(game.id, {
+        isIncluded: false,
+        contentClassification: 'mature',
+        availabilityStatus: 'available',
+        availabilityCheckedAt: '2026-11-02T10:00:00Z',
+      })
+
+      repository.upsertGame(
+        {
+          ...game,
+          title: 'Updated BGG Title',
+        },
+        {
+          importedAt: '2026-11-03T00:00:00Z',
+        },
+      )
+
+      const entry = db.prepare(`
+        SELECT * FROM catalogue_entries
+        WHERE game_id = ?
+      `).get(game.id)
+
+      const storedGame = db.prepare(`
+        SELECT title FROM games
+        WHERE id = ?
+      `).get(game.id)
+
+      assert.equal(storedGame.title, 'Updated BGG Title')
+      assert.equal(entry.is_included, 0)
+      assert.equal(entry.content_classification, 'mature')
+      assert.equal(entry.availability_status, 'available')
+      assert.equal(
+        entry.availability_checked_at,
+        '2026-11-02T10:00:00Z',
+      )
+    } finally {
+      db.close()
+    }
+  },
+)
+
+test(
+  'rejects updates to catalogue entries that do not exist',
+  () => {
+    const db = createDatabase()
+
+    try {
+      const repository = createCatalogueRepository({ db })
+
+      assert.throws(
+        () => repository.updateCatalogueEntry(
+          'game-does-not-exist',
+          { availabilityStatus: 'available' },
+        ),
+        /not found/i,
+      )
+    } finally {
+      db.close()
+    }
+  },
+)
