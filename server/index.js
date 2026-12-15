@@ -1,43 +1,39 @@
-require('dotenv').config()
+require("dotenv").config();
+
+const { createApp } = require("./app");
 
 const {
-  createApp,
-} = require('./app')
-
-const {
-  createBggGameDataSource,
-} = require('./data/bggGameDataSource')
-
-const {
-  createRecommendationService,
-} = require('./services/recommendationService')
+  createCatalogueRecommendationService,
+} = require("./services/catalogueRecommendationService");
 
 // -----------------------------------------------------------------------------
 // Production dependencies
 // -----------------------------------------------------------------------------
 
-const gameDataSource =
-  createBggGameDataSource()
+// Read recommendations from our local SQLite catalogue.
+const { recommendationService, close } = createCatalogueRecommendationService();
 
-const recommendationService =
-  createRecommendationService({
-    gameDataSource,
-  })
-
-const app =
-  createApp({
-    recommendationService,
-  })
+const app = createApp({
+  recommendationService,
+});
 
 // -----------------------------------------------------------------------------
 // Server startup
 // -----------------------------------------------------------------------------
 
-const PORT =
-  process.env.PORT || 3001
+const PORT = process.env.PORT || 3001;
 
-app.listen(PORT, () => {
-  console.log(
-    `Server running on http://localhost:${PORT}`,
-  )
-})
+const server = app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+  console.log("Recommendation source: SQLite catalogue");
+});
+
+// Close the database when the server shuts down.
+function shutdown() {
+  server.close(() => {
+    close();
+  });
+}
+
+process.once("SIGINT", shutdown);
+process.once("SIGTERM", shutdown);
