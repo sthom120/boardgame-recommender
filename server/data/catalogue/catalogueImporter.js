@@ -64,24 +64,56 @@ async function importCatalogue({
 
 
 
+
 async function importCuratedCatalogue({
   repository,
   fetchGamesImpl,
   importedAt,
+  curatedGames = require('./curatedGames.json'),
 }) {
-  const curatedGames = require('./curatedGames.json')
-
+  // Get the BGG IDs for the games we want to import
   const ids = curatedGames.map(
-    (game) => game.bggId
+    (game) => game.bggId,
   )
 
+  // Match each game's metadata to its normalized ID
+  const metadataByGameId = new Map(
+    curatedGames
+      .filter((game) => game.metadata !== undefined)
+      .map((game) => [
+        `game-${game.bggId}`,
+        game.metadata,
+      ]),
+  )
+
+  // Wrap the existing repository so metadata
+  // is applied after each successful game import
+  const curatedRepository = {
+    upsertGame(game, options) {
+      repository.upsertGame(game, options)
+
+      const metadata = metadataByGameId.get(
+        game.id,
+      )
+
+      if (metadata !== undefined) {
+        repository.updateCatalogueEntry(
+          game.id,
+          metadata,
+        )
+      }
+    },
+  }
+
+  // Reuse the existing batch importer
   return importCatalogue({
     ids,
-    repository,
+    repository: curatedRepository,
     fetchGamesImpl,
     importedAt,
   })
 }
+
 
 
 // -----------------------------------------------------------------------------

@@ -254,3 +254,129 @@ test(
     )
   },
 )
+
+
+test(
+  'applies curated metadata after importing a BGG game',
+  async () => {
+    const {
+      importCuratedCatalogue,
+    } = require('../data/catalogue/catalogueImporter')
+
+    const calls = []
+
+    const curatedGames = [
+      {
+        bggId: '30549',
+        name: 'Pandemic',
+        metadata: {
+          isIncluded: false,
+          contentClassification: 'mature',
+          availabilityStatus: 'limited',
+          availabilityCheckedAt: '2026-11-02T10:00:00Z',
+        },
+      },
+    ]
+
+    await importCuratedCatalogue({
+      curatedGames,
+      repository: {
+        upsertGame(game) {
+          calls.push(['import', game.id])
+        },
+
+        updateCatalogueEntry(gameId, metadata) {
+          calls.push(['update', gameId, metadata])
+        },
+      },
+      fetchGamesImpl: async (ids) =>
+        ids.map((id) => ({ id: `game-${id}` })),
+      importedAt: '2026-11-02T00:00:00Z',
+    })
+
+    assert.deepEqual(calls, [
+      ['import', 'game-30549'],
+      [
+        'update',
+        'game-30549',
+        curatedGames[0].metadata,
+      ],
+    ])
+  },
+)
+
+test(
+  'imports curated games without requiring metadata',
+  async () => {
+    const {
+      importCuratedCatalogue,
+    } = require('../data/catalogue/catalogueImporter')
+
+    const importedIds = []
+    const updatedIds = []
+
+    await importCuratedCatalogue({
+      curatedGames: [
+        { bggId: '178900', name: 'Codenames' },
+        { bggId: '9209', name: 'Ticket to Ride' },
+      ],
+      repository: {
+        upsertGame(game) {
+          importedIds.push(game.id)
+        },
+
+        updateCatalogueEntry(gameId) {
+          updatedIds.push(gameId)
+        },
+      },
+      fetchGamesImpl: async (ids) =>
+        ids.map((id) => ({ id: `game-${id}` })),
+      importedAt: '2026-11-02T00:00:00Z',
+    })
+
+    assert.deepEqual(importedIds, [
+      'game-178900',
+      'game-9209',
+    ])
+
+    assert.deepEqual(updatedIds, [])
+  },
+)
+
+test(
+  'reports errors when curated metadata cannot be applied',
+  async () => {
+    const {
+      importCuratedCatalogue,
+    } = require('../data/catalogue/catalogueImporter')
+
+    const originalError = new TypeError(
+      'Invalid availability status',
+    )
+
+    await assert.rejects(
+      importCuratedCatalogue({
+        curatedGames: [
+          {
+            bggId: '30549',
+            name: 'Pandemic',
+            metadata: {
+              availabilityStatus: 'invalid-status',
+            },
+          },
+        ],
+        repository: {
+          upsertGame() {},
+
+          updateCatalogueEntry() {
+            throw originalError
+          },
+        },
+        fetchGamesImpl: async (ids) =>
+          ids.map((id) => ({ id: `game-${id}` })),
+        importedAt: '2026-11-02T00:00:00Z',
+      }),
+      (error) => error === originalError,
+    )
+  },
+)
