@@ -335,24 +335,60 @@ function createCatalogueRepository({
       .map(rowToGame)
   }
 
+  
   function updateCatalogueEntry(
     gameId,
-    { isIncluded },
+    { isIncluded, contentClassification },
   ) {
-    if (typeof isIncluded !== 'boolean') {
+    // Validate inclusion if provided
+    if (
+      isIncluded !== undefined &&
+      typeof isIncluded !== 'boolean'
+    ) {
       throw new TypeError(
         'isIncluded must be a boolean',
       )
     }
 
-    db.prepare(`
-      UPDATE catalogue_entries
-      SET is_included = ?
-      WHERE game_id = ?
-    `).run(
-      isIncluded ? 1 : 0,
-      gameId,
-    )
+    // Validate content classification if provided
+    const validClassifications = [
+      'unknown',
+      'family-friendly',
+      'mature',
+    ]
+
+    if (
+      contentClassification !== undefined &&
+      !validClassifications.includes(contentClassification)
+    ) {
+      throw new TypeError(
+        'Invalid content classification',
+      )
+    }
+
+    // Update inclusion only when provided
+    if (isIncluded !== undefined) {
+      db.prepare(`
+        UPDATE catalogue_entries
+        SET is_included = ?
+        WHERE game_id = ?
+      `).run(
+        isIncluded ? 1 : 0,
+        gameId,
+      )
+    }
+
+    // Update content classification only when provided
+    if (contentClassification !== undefined) {
+      db.prepare(`
+        UPDATE catalogue_entries
+        SET content_classification = ?
+        WHERE game_id = ?
+      `).run(
+        contentClassification,
+        gameId,
+      )
+    }
   }
 
   return {

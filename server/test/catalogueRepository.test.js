@@ -309,3 +309,53 @@ test(
     }
   },
 )
+
+
+test(
+  'allows a curated game content classification to be updated',
+  () => {
+    const db = createDatabase()
+
+    try {
+      const repository =
+        createCatalogueRepository({ db })
+
+      const game = createGame()
+
+      repository.upsertGame(game, {
+        importedAt: '2026-11-02T00:00:00Z',
+      })
+
+      // Initially family-friendly
+      assert.equal(
+        repository.getIncludedGames()[0]
+          .content.classification,
+        'family-friendly',
+      )
+
+      // Change the classification
+      repository.updateCatalogueEntry(
+        game.id,
+        {
+          contentClassification: 'mature',
+        },
+      )
+
+      const updatedGame =
+        repository.getIncludedGames()[0]
+
+      assert.equal(
+        updatedGame.content.classification,
+        'mature',
+      )
+
+      // The game should still be included
+      assert.equal(
+        repository.getIncludedGames().length,
+        1,
+      )
+    } finally {
+      db.close()
+    }
+  },
+)
