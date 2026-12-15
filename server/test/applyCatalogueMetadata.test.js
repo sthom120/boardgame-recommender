@@ -274,3 +274,218 @@ test(
     }
   },
 )
+
+
+
+test(
+  'dry run previews changes without modifying SQLite',
+  () => {
+    withTestCatalogue((databasePath) => {
+      const preview = runUpdate({
+        databasePath,
+        dryRun: true,
+        curatedGames: [
+          {
+            bggId: '30549',
+            metadata: {
+              isIncluded: false,
+              availabilityStatus: 'limited',
+            },
+          },
+        ],
+      })
+
+      assert.deepEqual(preview, [
+        {
+          gameId: 'game-30549',
+          changes: {
+            isIncluded: {
+              from: true,
+              to: false,
+            },
+            availabilityStatus: {
+              from: 'unknown',
+              to: 'limited',
+            },
+          },
+        },
+      ])
+
+      const db = openCatalogueDatabase({
+        databasePath,
+      })
+
+      try {
+        const entry = db.prepare(`
+          SELECT is_included, availability_status
+          FROM catalogue_entries
+          WHERE game_id = 'game-30549'
+        `).get()
+
+        assert.equal(entry.is_included, 1)
+        assert.equal(entry.availability_status, 'unknown')
+      } finally {
+        db.close()
+      }
+
+      // Previewing must not create a backup either.
+      const backups = fs.readdirSync(
+        path.dirname(databasePath),
+      ).filter((name) => name.endsWith('.backup.sqlite'))
+
+      assert.equal(backups.length, 0)
+    })
+  },
+)
+
+test(
+  'creates a usable backup before saving metadata changes',
+  () => {
+    withTestCatalogue((databasePath) => {
+      const backupPath =
+        `${databasePath}.backup.sqlite`
+
+      runUpdate({
+        databasePath,
+        backupPath,
+        curatedGames: [
+          {
+            bggId: '30549',
+            metadata: {
+              isIncluded: false,
+            },
+          },
+        ],
+      })
+
+      assert.equal(fs.existsSync(backupPath), true)
+
+      const original = openCatalogueDatabase({
+        databasePath: backupPath,
+      })
+
+      const updated = openCatalogueDatabase({
+        databasePath,
+      })
+
+      try {
+        const sql = `
+          SELECT is_included
+          FROM catalogue_entries
+          WHERE game_id = 'game-30549'
+        `
+
+        // Backup contains the original value.
+        assert.equal(
+          original.prepare(sql).get().is_included,
+          1,
+        )
+
+        // Main database contains the updated value.
+        assert.equal(
+          updated.prepare(sql).get().is_included,
+          0,
+        )
+      } finally {
+        original.close()
+        updated.close()
+      }
+    })
+  },
+)
+
+test(
+  'automatically creates a backup for normal updates',
+  () => {
+    withTestCatalogue((databasePath) => {
+      runUpdate({
+        databasePath,
+        curatedGames: [
+          {
+            bggId: '30549',
+            metadata: {
+              availabilityStatus: 'available',
+            },
+          },
+        ],
+      })
+
+      const backups = fs.readdirSync(
+        path.dirname(databasePath),
+      ).filter((name) => name.endsWith('.backup.sqlite'))
+
+      assert.equal(backups.length, 1)
+
+      const backup = openCatalogueDatabase({
+        databasePath: path.join(
+          path.dirname(databasePath),
+          backups[0],
+        ),
+      })
+
+      try {
+        const entry = backup.prepare(`
+          SELECT availability_status
+          FROM catalogue_entries
+          WHERE game_id = 'game-30549'
+        `).get()
+
+        assert.equal(entry.availability_status, 'unknown')
+      } finally {
+        backup.close()
+      }
+    })
+  },
+)
+
+test(
+  'refuses to overwrite an existing backup',
+  () => {
+    withTestCatalogue((databasePath) => {
+      const backupPath =
+        `${databasePath}.backup.sqlite`
+
+      fs.writeFileSync(
+        backupPath,
+        'DO NOT OVERWRITE',
+      )
+
+      assert.throws(
+        () => runUpdate({
+          databasePath,
+          backupPath,
+          curatedGames: [
+            {
+              bggId: '30549',
+              metadata: {
+                isIncluded: false,
+              },
+            },
+          ],
+        }),
+        /backup.*exists|backup.*already/i,
+      )
+
+      assert.equal(
+        fs.readFileSync(backupPath, 'utf8'),
+        'DO NOT OVERWRITE',
+      )
+
+      const db = openCatalogueDatabase({
+        databasePath,
+      })
+
+      try {
+        const entry = db.prepare(`
+          SELECT is_included
+          FROM catalogue_entries
+          WHERE game_id = 'game-30549'
+        `).get()
+
+        assert.equal(entry.is_included, 1)
+      } finally {
+        db.close()
+      }
+    })
+  },
+)
