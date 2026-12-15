@@ -328,15 +328,37 @@ function createCatalogueRepository({
     }
   }
 
+  
   function getIncludedGames() {
     return getIncludedGamesStatement
       .all()
       .map(rowToGame)
   }
 
+  function updateCatalogueEntry(
+    gameId,
+    { isIncluded },
+  ) {
+    if (typeof isIncluded !== 'boolean') {
+      throw new TypeError(
+        'isIncluded must be a boolean',
+      )
+    }
+
+    db.prepare(`
+      UPDATE catalogue_entries
+      SET is_included = ?
+      WHERE game_id = ?
+    `).run(
+      isIncluded ? 1 : 0,
+      gameId,
+    )
+  }
+
   return {
     upsertGame,
     getIncludedGames,
+    updateCatalogueEntry,
   }
 }
 

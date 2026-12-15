@@ -270,3 +270,42 @@ test(
     }
   },
 )
+
+
+test(
+  'allows a curated game to be excluded from the catalogue',
+  () => {
+    const db = createDatabase()
+
+    try {
+      const repository =
+        createCatalogueRepository({ db })
+
+      const game = createGame()
+
+      repository.upsertGame(game, {
+        importedAt: '2026-11-02T00:00:00Z',
+      })
+
+      // The game should initially be included.
+      assert.equal(
+        repository.getIncludedGames().length,
+        1,
+      )
+
+      // Exclude the game through the repository.
+      repository.updateCatalogueEntry(
+        game.id,
+        { isIncluded: false },
+      )
+
+      // The excluded game should no longer appear.
+      assert.deepEqual(
+        repository.getIncludedGames(),
+        [],
+      )
+    } finally {
+      db.close()
+    }
+  },
+)
