@@ -141,3 +141,7 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+
+# Local Shuffled catalogue database and backups
+/server/data/catalogue/*.sqlite*

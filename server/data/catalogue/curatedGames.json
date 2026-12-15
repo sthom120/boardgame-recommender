@@ -1,23 +1,43 @@
-
 [
   {
     "bggId": "178900",
-    "name": "Codenames"
+    "name": "Codenames",
+    "metadata": {
+      "contentClassification": "family-friendly"
+    }
   },
   {
     "bggId": "9209",
-    "name": "Ticket to Ride"
+    "name": "Ticket to Ride",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
   },
   {
     "bggId": "30549",
-    "name": "Pandemic"
+    "name": "Pandemic",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
   },
   {
     "bggId": "163412",
-    "name": "Patchwork"
+    "name": "Patchwork",
+    "metadata": {
+      "contentClassification": "family-friendly"
+    }
   },
   {
     "bggId": "306735",
-    "name": "Under Falling Skies"
+    "name": "Under Falling Skies",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
   }
 ]
