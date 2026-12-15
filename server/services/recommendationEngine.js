@@ -1014,6 +1014,38 @@ function generateMatchReasons(game, answers, componentScores) {
 
   const reasons = [];
 
+  const mechanics = Array.isArray(game?.mechanics) ? game.mechanics : [];
+
+  const categories = Array.isArray(game?.categories) ? game.categories : [];
+
+  const wantsPartyExperience =
+    answers?.mood?.includes("social") ||
+    answers?.mood?.includes("chaotic") ||
+    answers?.style?.includes("talking-guessing");
+
+  const hasMatchingEvidence =
+    componentScores?.mood >= 0.5 || componentScores?.style >= 0.5;
+
+  // Give a specific explanation when the game's
+  // actual BGG characteristics support one.
+  if (
+    wantsPartyExperience &&
+    hasMatchingEvidence &&
+    mechanics.includes("Drawing") &&
+    categories.includes("Humor") &&
+    categories.includes("Party Game")
+  ) {
+    reasons.push("Drawing and humour make this a lively party-game choice.");
+  } else if (
+    answers?.style?.includes("talking-guessing") &&
+    componentScores?.style >= 0.5 &&
+    mechanics.includes("Targeted Clues")
+  ) {
+    reasons.push(
+      "Giving targeted clues makes this a good fit for talking and guessing.",
+    );
+  }
+
   for (const { factor } of rankedFactors) {
     const reason = buildExplanationReason(
       factor,
