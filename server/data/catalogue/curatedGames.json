@@ -268,5 +268,95 @@
       "availabilityStatus": "available",
       "availabilityCheckedAt": "2026-12-15"
     }
+  },
+  {
+    "bggId": "17329",
+    "name": "Animal Upon Animal",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "17053",
+    "name": "Sleeping Queens",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "63268",
+    "name": "Spot It!",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "54043",
+    "name": "Jaipur",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "291453",
+    "name": "SCOUT",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "329839",
+    "name": "So Clover!",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "65244",
+    "name": "Forbidden Island",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "244992",
+    "name": "The Mind",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "163967",
+    "name": "Tiny Epic Galaxies",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "limited",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "342942",
+    "name": "Ark Nova",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
   }
 ]
