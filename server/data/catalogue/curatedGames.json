@@ -178,5 +178,95 @@
       "availabilityStatus": "available",
       "availabilityCheckedAt": "2026-12-15"
     }
+  },
+  {
+    "bggId": "300010",
+    "name": "Dragomino",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "91514",
+    "name": "Rhino Hero",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "94483",
+    "name": "Hoot Owl Hoot!",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "432",
+    "name": "6 nimmt!",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "39856",
+    "name": "Dixit",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "70323",
+    "name": "King of Tokyo",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "370591",
+    "name": "Dorfromantik: The Board Game",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "263918",
+    "name": "Cartographers",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "162886",
+    "name": "Spirit Island",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
+  },
+  {
+    "bggId": "366013",
+    "name": "Heat: Pedal to the Metal",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-15"
+    }
   }
 ]

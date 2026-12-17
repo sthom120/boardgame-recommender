@@ -175,7 +175,13 @@ test("imports games from the curated catalogue list", async () => {
 
   const expectedIds = curatedGames.map((game) => game.bggId);
 
-  assert.deepEqual(requestedBatches, [expectedIds]);
+  const expectedBatches = [];
+
+  for (let start = 0; start < expectedIds.length; start += 20) {
+    expectedBatches.push(expectedIds.slice(start, start + 20));
+  }
+
+  assert.deepEqual(requestedBatches, expectedBatches);
 
   assert.deepEqual(
     importedIds,
