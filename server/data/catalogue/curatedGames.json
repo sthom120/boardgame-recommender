@@ -358,5 +358,95 @@
       "availabilityStatus": "available",
       "availabilityCheckedAt": "2026-12-17"
     }
+  },
+  {
+    "bggId": "256952",
+    "name": "Zombie Kidz Evolution",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "267314",
+    "name": "My First Castle Panic",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "limited",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "311322",
+    "name": "Herd Mentality",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "302520",
+    "name": "Hues and Cues",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "50",
+    "name": "Lost Cities",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "373106",
+    "name": "Sky Team",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "217372",
+    "name": "The Quest for El Dorado",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "244521",
+    "name": "The Quacks of Quedlinburg",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "391163",
+    "name": "Forest Shuffle",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
+  },
+  {
+    "bggId": "245654",
+    "name": "Railroad Ink: Deep Blue Edition",
+    "metadata": {
+      "contentClassification": "family-friendly",
+      "availabilityStatus": "available",
+      "availabilityCheckedAt": "2026-12-17"
+    }
   }
 ]
